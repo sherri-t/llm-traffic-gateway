@@ -25,7 +25,7 @@ Over the whole run, 24.9% of requests were on target. Every one of them was sent
 
 - **The damage outlasts the spike:** between spikes, even with normal load (2.5 requests/s), nothing fails but the median wait is still ~91s, with no requests coming in on target. The pool is too busy working off the keynote backlog. Any solution that only reacts to an already bad state is not going to fix the problem.
 - **Outright failures do not include requests that are effectively failed:** Only 10 to 14% of spike requests failed completely. Most of the remaining requests "succeeded" after a minute or more. Realistically, nobody will wait for a chat agent to start responding after a minute of wait time.
-- **Long prompts alter the p95 even at normal load:** Before the keynote the overall p95 TTFT was 4.7 s, skewed by the time it took for long prompts to be read. That's why Phase 2 sets latency targets per prompt size.
+- **Long prompts alter the p95 even at normal load:** Before the keynote the overall p95 TTFT was 4.7s, skewed by the time it took for long prompts to be read. That's why Phase 2 sets latency targets per prompt size.
 
 ## Setup
 

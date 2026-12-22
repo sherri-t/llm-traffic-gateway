@@ -79,7 +79,7 @@ All on the launch-day curve, with the full design. Replicas were killed partway 
 - **With the pool gone, the ladder takes over.** Degraded requests went from 25% to 35%, as the small-model pool took the traffic overflow would have. Failures dropped to 0.7%, almost all in the seconds before ejection.
 - **The alert fires before the spike needs the pool.** With overflow killed at 120s, Overflow not warm fired at 205s, 140 seconds before the keynote. That's the point of the trickle: the backup is tested all the time with real traffic, so you find out it's broken before you depend on it.
 - **Retry on base is worth having, but it isn't the main defense.** Without it, failures were 2.5% instead of 0.7%. Ejection did most of the work. The retry covers the gap before a replica is ejected.
-- **A slow pool is harder than a dead one.** Nothing fails, so nothing is ejected. The guard sees overflow replicas queueing, the ladder degrades and then sheds, and on-target drops to 87.9%. The slow-trickle half of the alert fired at 240 s, before the keynote, but only for 45 seconds. Once spill starts, overflow is busy, and slow-because-busy can't be told apart from slow-because-broken with this rule.
+- **A slow pool is harder than a dead one.** Nothing fails, so nothing is ejected. The guard sees overflow replicas queueing, the ladder degrades and then sheds, and on-target drops to 87.9%. The slow-trickle half of the alert fired at 240s, before the keynote, but only for 45 seconds. Once spill starts, overflow is busy, and slow-because-busy can't be told apart from slow-because-broken with this rule.
 
 ### Clients that retry
 
@@ -111,8 +111,8 @@ All on the launch-day curve with retrying clients, except the nothing-broken pai
 
 ![Hung replica](../results/phase-4-hung.png)
 
-- **A hung replica is quiet without a deadline.** Nothing failed. 201 requests sat for the full 2-minute response timeout, then fell back to base and succeeded. Least-outstanding-requests moved new traffic off the replica once its stuck requests piled up, which is why it wasn't worse. Overflow not warm fired at 240 s, from those timeouts.
-- **With the deadline it looks like a dead replica.** Misses were cut off after a few seconds and retried on base, the replica was ejected after 3 in a row, and the trickle kept probing it. Keynote on-target went from 86.7% to 96.2%. The alert fired at 125 s, nearly two minutes earlier.
+- **A hung replica is quiet without a deadline.** Nothing failed. 201 requests sat for the full 2-minute response timeout, then fell back to base and succeeded. Least-outstanding-requests moved new traffic off the replica once its stuck requests piled up, which is why it wasn't worse. Overflow not warm fired at 240s, from those timeouts.
+- **With the deadline it looks like a dead replica.** Misses were cut off after a few seconds and retried on base, the replica was ejected after 3 in a row, and the trickle kept probing it. Keynote on-target went from 86.7% to 96.2%. The alert fired at 125s, nearly two minutes earlier.
 - **Nothing broken, nothing changed.** No request missed the deadline in the healthy run. The 0.1 point difference is noise.
 - **A whole slow pool is still the hard case.** The deadline didn't help or hurt there. Most late requests came from replicas with a queue, so they were left alone, and the guard and ladder did what they did before. Telling slow-because-broken from slow-because-busy across a whole pool needs a different signal (see Limits).
 
